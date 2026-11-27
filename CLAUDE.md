@@ -25,6 +25,12 @@ Both scripts create symlinks from the repo into the appropriate config locations
 .\scripts\update-locks.ps1
 ```
 
+**Clean package caches and old %TEMP% entries** (uv, bun, npm, go, scoop):
+```nu
+nu scripts/clean-caches.nu --dry-run   # preview
+nu scripts/clean-caches.nu
+```
+
 ## Directory Structure
 
 ```
