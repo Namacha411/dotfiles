@@ -54,6 +54,10 @@ function Set-Symlinks {
   New-Symlink shared\herdr-app\settings.json      "$HOME\.config\herdr-app\settings.json"
   New-Symlink shared\herdr-app\themes\tokyo-night.json "$HOME\.config\herdr-app\themes\tokyo-night.json"
   New-Symlink shared\herdr-core\config.toml       "$env:APPDATA\herdr-core\config.toml"
+  New-Symlink windows\yazi\keymap.toml            "$env:APPDATA\yazi\config\keymap.toml"
+  New-Symlink windows\yazi\yazi.toml              "$env:APPDATA\yazi\config\yazi.toml"
+  New-Symlink windows\yazi\init.lua               "$env:APPDATA\yazi\config\init.lua"
+  New-Symlink windows\yazi\package.toml           "$env:APPDATA\yazi\config\package.toml"
 }
 
 # CorvusSKK runs inside store apps (AppContainer), which need read access to config.xml.

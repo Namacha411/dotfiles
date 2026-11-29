@@ -52,6 +52,7 @@ dotfiles/
 | `shared/claude/agents` | `~/.claude/agents` |
 | `shared/claude/ccstatusline` | `~/.config/ccstatusline` |
 | `windows/corvusskk/config.xml` | `%APPDATA%\CorvusSKK\config.xml` (Win only) |
+| `windows/yazi/{keymap,yazi}.toml`, `init.lua`, `package.toml` | `%APPDATA%\yazi\config\` (Win only; `plugins/` is not tracked, restore with `ya pkg install`) |
 | `linux/vim/.vimrc` | `~/.vimrc` (Linux only) |
 
 The `linux/bash/.bashrc` is not symlinked; instead `setup.sh` appends a `source` line to the user's shell rc file.

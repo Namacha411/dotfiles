@@ -1,0 +1,13 @@
+# yazi.toml (Windows)
+# Linked to %APPDATA%\yazi\config\yazi.toml by scripts/setup.ps1
+
+# git.yazi: ファイル / ディレクトリの git 状態を取得する
+[[plugin.prepend_fetchers]]
+url   = "*"
+run   = "git"
+group = "git"
+
+[[plugin.prepend_fetchers]]
+url   = "*/"
+run   = "git"
+group = "git"
