@@ -21,3 +21,8 @@ $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".bun" "bin"))
 $env.COLORTERM = "truecolor"
 
 zoxide init nushell | save -f ~/.zoxide.nu
+
+# yazi: Scoop 版 file は -L 非対応で MIME 判定に失敗するため Git for Windows 同梱版を使う
+if $nu.os-info.name == "windows" {
+    $env.YAZI_FILE_ONE = 'C:\Program Files\Git\usr\bin\file.exe'
+}
