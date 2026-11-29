@@ -1,0 +1,52 @@
+# yazi keymap (Windows)
+# Linked to %APPDATA%\yazi\config\keymap.toml by scripts/setup.ps1
+#
+# 標準の g 系 (g g / g h / g c / g d / g t / g f / g <Space>) と衝突しないキーを使う。
+# g を押すと候補と desc がポップアップ表示されるので暗記は不要。
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "r" ]
+run  = "cd ~/ghq"
+desc = "Go to ghq root"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "." ]
+run  = "cd ~/ghq/github.com/Namacha411/dotfiles"
+desc = "Go to dotfiles"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "k" ]
+run  = "cd ~/OneDrive/デスクトップ"
+desc = "Go to Desktop"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "o" ]
+run  = "cd ~/OneDrive/ドキュメント"
+desc = "Go to Documents"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "p" ]
+run  = "cd ~/OneDrive/画像"
+desc = "Go to Pictures"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "a" ]
+run  = "cd ~/AppData"
+desc = "Go to AppData"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "y" ]
+run  = "cd ~/AppData/Roaming/yazi/config"
+desc = "Go to yazi config"
+
+# smart-enter.yazi: ディレクトリなら入る、ファイルなら開く
+[[mgr.prepend_keymap]]
+on   = "l"
+run  = "plugin smart-enter"
+desc = "Enter the child directory, or open the file"
+
+# compress.yazi: 選択したファイルを圧縮 (拡張子で形式を決める, 7-Zip を使用)
+[[mgr.prepend_keymap]]
+on   = "C"
+run  = "plugin compress"
+desc = "Compress selected files"
