@@ -1,6 +1,17 @@
 # yazi.toml (Windows)
 # Linked to %APPDATA%\yazi\config\yazi.toml by scripts/setup.ps1
 
+# mime-ext.yazi: MIME 判定を file(1) ではなく拡張子データベースで行う (高速化)
+# 最新版は init.lua の setup() で登録する方式だが、nightly の API 前提で
+# stable の yazi 26.9.1 では無言で何も置き換わらない。そのため package.toml で
+# 4dc7f1b (yazi.toml 登録方式の最終版) に固定している。
+# remote://* 用は登録しない (ゴミ箱が VFS 扱いになる: yazi-rs/plugins#247)
+[[plugin.prepend_fetchers]]
+url   = "local://*"
+run   = "mime-ext.local"
+prio  = "high"
+group = "mime"
+
 # git.yazi: ファイル / ディレクトリの git 状態を取得する
 [[plugin.prepend_fetchers]]
 url   = "*"
