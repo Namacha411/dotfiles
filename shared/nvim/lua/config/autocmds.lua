@@ -2,11 +2,11 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("lazy_nvim_" .. name, { clear = true })
 end
 
--- Highlight on yank
-vim.api.nvim_create_autocmd("TextYankPost", {
+-- Highlight on yank / put (vim.hl.on_yank は 0.13 で非推奨)
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   group = augroup("highlight_yank"),
   callback = function()
-    vim.highlight.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
