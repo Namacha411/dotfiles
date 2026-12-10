@@ -97,7 +97,21 @@ if vim.fn.has("win32") == 1 then
   opt.shellxquote = ""
 end
 
-if vim.fn.has("wsl") == 1 then
+if vim.fn.has("win32") == 1 then
+  -- provider の自動検出 (provider#clipboard#Executable) は Windows だと ~40ms かかるので明示する
+  vim.g.clipboard = {
+    name = 'win32yank',
+    copy = {
+      ['+'] = 'win32yank.exe -i --crlf',
+      ['*'] = 'win32yank.exe -i --crlf',
+    },
+    paste = {
+      ['+'] = 'win32yank.exe -o --lf',
+      ['*'] = 'win32yank.exe -o --lf',
+    },
+    cache_enabled = 0,
+  }
+elseif vim.fn.has("wsl") == 1 then
   vim.g.clipboard = {
     name = 'WslClipboard',
     copy = {

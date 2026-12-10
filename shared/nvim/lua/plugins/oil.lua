@@ -1,7 +1,30 @@
+-- `nvim <dir>` で起動したときだけ起動時に読み込む（ファイルを開くだけの起動では読み込まない）
+local function argv_is_dir()
+  return vim.fn.argc(-1) == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1
+end
+
 return {
   'stevearc/oil.nvim',
   main = "oil",
-  event = "VimEnter",
+  lazy = not argv_is_dir(),
+  cmd = "Oil",
+  init = function()
+    -- Nvim 0.13 の組み込みディレクトリブラウザ (:h dir) は oil と二重に描画するので無効化
+    vim.g.loaded_nvim_dir_plugin = 1
+    if not argv_is_dir() then
+      -- 起動後に `:e <dir>` したときに oil を読み込む（oil の setup が現在のバッファを乗っ取る）
+      local group = vim.api.nvim_create_augroup("oil_lazy_hijack", {})
+      vim.api.nvim_create_autocmd("BufEnter", {
+        group = group,
+        callback = function(ev)
+          if ev.file ~= "" and vim.fn.isdirectory(ev.file) == 1 then
+            vim.api.nvim_del_augroup_by_id(group)
+            require("lazy").load({ plugins = { "oil.nvim" } })
+          end
+        end,
+      })
+    end
+  end,
   opts = {
     -- Id is automatically added at the beginning, and name at the end
     -- See :help oil-columns
