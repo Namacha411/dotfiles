@@ -11,9 +11,10 @@ return {
 		require("blink.cmp").build():pwait()
 	end,
 
+	-- ファイルを開くたびに読み込むと ~80ms かかるので、補完が必要になった時点で読み込む
 	event = {
-		"BufReadPost",
-		"BufNewFile",
+		"InsertEnter",
+		"CmdlineEnter",
 	},
 
 	---@module 'blink.cmp'

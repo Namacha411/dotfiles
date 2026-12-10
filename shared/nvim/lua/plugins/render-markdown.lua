@@ -1,5 +1,9 @@
 return {
   "MeanderingProgrammer/render-markdown.nvim",
+  -- `ft` で遅延読み込みすると lazy.nvim が FileType を全グループ分再発火し、
+  -- ftplugin の二重実行と旧 syntax/markdown.vim(+html/css) の読み込みで ~140ms 無駄になる。
+  -- FileType より前の BufReadPre で読み込んでおく（ft は .md 以外の markdown 用の保険）
+  event = { "BufReadPre *.md", "BufNewFile *.md" },
   ft = { "markdown" },
   opts = {
     latex = { enabled = false },

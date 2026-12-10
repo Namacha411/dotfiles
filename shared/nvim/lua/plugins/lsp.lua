@@ -7,10 +7,9 @@ return {
   },
   {
     "mason-org/mason-lspconfig.nvim",
-    event = {
-      "BufReadPost",
-      "BufNewFile",
-    },
+    -- mason のレジストリ読み込みで ~85ms かかるので最初の描画後に回す。
+    -- vim.lsp.enable() は既に開いているバッファにも attach する
+    event = "VeryLazy",
     dependencies = {
       "neovim/nvim-lspconfig",
     },
