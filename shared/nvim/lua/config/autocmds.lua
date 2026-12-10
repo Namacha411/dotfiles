@@ -10,6 +10,29 @@ vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   end,
 })
 
+-- 外部変更（LLM による編集など）の扱い。0.13 では 'autoread' がファイル監視で即時に働く
+-- 未保存の変更と衝突してもディスク側を採用する（元の内容は u で戻せる）
+vim.api.nvim_create_autocmd("FileChangedShell", {
+  group = augroup("external_change"),
+  callback = function(ev)
+    if vim.v.fcs_reason == "deleted" then
+      -- reload できないのでバッファは残し、通知だけする
+      vim.schedule(function()
+        vim.notify("外部で削除されました: " .. vim.fn.fnamemodify(ev.file, ":~:."), vim.log.levels.WARN)
+      end)
+      return
+    end
+    vim.v.fcs_choice = "reload"
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  group = augroup("external_change_notify"),
+  callback = function(ev)
+    vim.notify("外部変更を再読み込み: " .. vim.fn.fnamemodify(ev.file, ":~:."), vim.log.levels.INFO)
+  end,
+})
+
 -- resize splits if window got resized
 vim.api.nvim_create_autocmd("VimResized", {
   group = augroup("resize_splits"),
