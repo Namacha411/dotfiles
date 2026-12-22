@@ -3,6 +3,7 @@
     "DISABLE_AUTOUPDATER": "1"
   },
   "model": "opus",
+  "fallbackModel": ["sonnet"],
   "statusLine": {
     "type": "command",
     "command": "bunx -y ccstatusline@latest",
@@ -13,7 +14,8 @@
     "astral@astral-sh": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "gopls-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "astral-sh": {
@@ -27,9 +29,10 @@
   "language": "Japanese",
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
+  "autoUpdatesChannel": "latest",
   "plansDirectory": ".claude/plans",
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
-  "voiceEnabled": true,
-  "autoUpdatesChannel": "latest"
+  "agentPushNotifEnabled": true,
+  "voiceEnabled": true
 }
