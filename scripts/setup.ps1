@@ -45,10 +45,8 @@ function Set-Symlinks {
   New-Symlink shared\starship.toml                "$HOME\.config\starship.toml"
   New-Symlink shared\claude\common-rules.md       "$HOME\.claude\CLAUDE.md"
   New-Symlink shared\claude\settings.json         "$HOME\.claude\settings.json"
-  New-Symlink shared\claude\statusline-command.sh "$HOME\.claude\statusline-command.sh"
   New-Symlink shared\claude\skills                "$HOME\.claude\skills"
   New-Symlink shared\claude\agents                "$HOME\.claude\agents"
-  New-Symlink shared\claude\hooks                 "$HOME\.claude\hooks"
   New-Symlink shared\claude\ccstatusline          "$HOME\.config\ccstatusline"
   New-Symlink windows\corvusskk\config.xml        "$env:APPDATA\CorvusSKK\config.xml"
   New-Symlink shared\herdr-app\settings.json      "$HOME\.config\herdr-app\settings.json"
@@ -69,19 +67,6 @@ function Grant-CorvusSKKAccess {
   Write-Host "[OK]    Granted app package read access: $dir"
 }
 
-function Update-HookPaths {
-  $settingsFile = Join-Path $root "shared\claude\settings.json"
-  $hookPath = ($HOME -replace '\\', '/') + "/.claude/hooks/tts_hook.py"
-  $content = Get-Content $settingsFile -Raw -Encoding UTF8
-  $updated = $content -replace '[A-Za-z]:/[^"]+/\.claude/hooks/tts_hook\.py', $hookPath
-  if ($content -ne $updated) {
-    Set-Content $settingsFile $updated -Encoding UTF8 -NoNewline
-    Write-Host "[OK]    Updated hook path in settings.json -> $hookPath"
-  } else {
-    Write-Host "[INFO]  Hook path already correct in settings.json"
-  }
-}
-
 if (-not (Test-SymlinkPrivilege)) {
   Write-Error 'Enable Developer Mode (Settings > System > For developers) or run as Administrator'
   exit 1
@@ -89,4 +74,3 @@ if (-not (Test-SymlinkPrivilege)) {
 
 Set-Symlinks
 Grant-CorvusSKKAccess
-Update-HookPaths

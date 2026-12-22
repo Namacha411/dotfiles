@@ -2,13 +2,15 @@
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },
-  "model": "opus",
   "fallbackModel": [
     "sonnet"
   ],
+  "skillOverrides": {
+    "auto-mode-setup": "off"
+  },
   "statusLine": {
     "type": "command",
-    "command": "bunx -y ccstatusline@latest",
+    "command": "bunx -y ccstatusline@2.2.34",
     "padding": 0
   },
   "enabledPlugins": {
@@ -27,7 +29,6 @@
       }
     }
   },
-  "outputStyle": "Concise",
   "language": "Japanese",
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
@@ -36,8 +37,5 @@
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "agentPushNotifEnabled": true,
-  "voiceEnabled": true,
-  "skillOverrides": {
-    "auto-mode-setup": "off"
-  }
+  "voiceEnabled": true
 }

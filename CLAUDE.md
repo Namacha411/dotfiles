@@ -53,7 +53,6 @@ dotfiles/
 | `shared/starship.toml` | `~/.config/starship.toml` |
 | `shared/claude/common-rules.md` | `~/.claude/CLAUDE.md` |
 | `shared/claude/settings.json` | `~/.claude/settings.json` |
-| `shared/claude/statusline-command.sh` | `~/.claude/statusline-command.sh` |
 | `shared/claude/skills` | `~/.claude/skills` |
 | `shared/claude/agents` | `~/.claude/agents` |
 | `shared/claude/ccstatusline` | `~/.config/ccstatusline` |
@@ -68,7 +67,7 @@ The `linux/bash/.bashrc` is not symlinked; instead `setup.sh` appends a `source`
 ### `shared/claude/` — Claude Code Settings
 - `common-rules.md` becomes the global `~/.claude/CLAUDE.md`
 - `settings.json` becomes `~/.claude/settings.json`
-- `skills/` contains custom slash-command skills (e.g., `skills/pr/SKILL.md`)
+- `skills/` contains custom skills (e.g., `skills/plan-tasks/SKILL.md`)
 - `agents/` contains user-level subagents; `agents/Explore.md` overrides the built-in Explore agent to run on Haiku
 - Changes here affect Claude Code behavior globally once symlinked
 
@@ -105,4 +104,4 @@ Use PEP 723 inline script metadata and run with `uv run`:
 # ///
 ```
 
-Always use type hints with Python 3.9+ syntax (`list[str]`, `X | None`, etc.).
+Always use type hints with Python 3.10+ syntax (`list[str]`, `X | None`, etc.).
