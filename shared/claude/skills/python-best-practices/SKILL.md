@@ -285,7 +285,9 @@ def contains(tree, value):
     pivot, left, right = tree
     if value < pivot:
         return contains(left, value)
-    return contains(right, value)
+    if value > pivot:
+        return contains(right, value)
+    return value == pivot
 
 # パターンマッチによる分割（冗長性排除・網羅性が明確）
 def contains(tree, value):
