@@ -5,5 +5,10 @@
   },
   "minimum_contrast": 1,
   "theme": "tokyo-night",
-  "font": "Cascadia Code NF"
+  "font": "Cascadia Code NF",
+  "layouts": {
+    "main": {
+      "pane_gaps": "off"
+    }
+  }
 }
