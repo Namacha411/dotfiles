@@ -53,7 +53,6 @@ dotfiles/
 | `shared/starship.toml` | `~/.config/starship.toml` |
 | `shared/claude/common-rules.md` | `~/.claude/CLAUDE.md` |
 | `shared/claude/settings.json` | `~/.claude/settings.json` |
-| `shared/claude/statusline-command.sh` | `~/.claude/statusline-command.sh` |
 | `shared/claude/skills` | `~/.claude/skills` |
 | `shared/claude/agents` | `~/.claude/agents` |
 | `shared/claude/ccstatusline` | `~/.config/ccstatusline` |
@@ -105,4 +104,4 @@ Use PEP 723 inline script metadata and run with `uv run`:
 # ///
 ```
 
-Always use type hints with Python 3.9+ syntax (`list[str]`, `X | None`, etc.).
+Always use type hints with Python 3.10+ syntax (`list[str]`, `X | None`, etc.).
