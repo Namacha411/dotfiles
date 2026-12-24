@@ -52,6 +52,25 @@ $env.config.completions = {
     persistent_menus: true
 }
 
+# 各親ディレクトリに cwd までの段数を添える (cd -N の N): ~:3\ghq:2\github.com:1\Namacha411
+def number-parents []: string -> string {
+    let parts = ($in | path split)
+    let last = ($parts | length) - 1
+    if $last < 1 {
+        return ($parts | path join)
+    }
+    $parts
+    | enumerate
+    | each {|part|
+        if $part.index == $last {
+            $part.item
+        } else {
+            $"($part.item | str trim --right --char (char path_sep))(ansi yellow):($last - $part.index)(ansi cyan_bold)"
+        }
+    }
+    | str join (char path_sep)
+}
+
 $env.PROMPT_COMMAND_RIGHT = ""
 $env.PROMPT_COMMAND = {||
     let shell_name = "nu"
@@ -70,7 +89,7 @@ $env.PROMPT_COMMAND = {||
     }
 
     let shell_part = $"(ansi purple_bold)[($shell_name)](ansi reset)"
-    let dir_part = $"(ansi cyan_bold)($dir)(ansi reset)"
+    let dir_part = $"(ansi cyan_bold)($dir | number-parents)(ansi reset)"
     let time_part = $"(ansi white_dimmed)(date now | format date '%H:%M:%S')(ansi reset)"
 
     $"($shell_part) ($dir_part)($git_part)\n($time_part) "
@@ -134,3 +153,15 @@ def --env y [...args] {
 }
 
 source ~/.zoxide.nu
+
+# cd -N で N 階層上へ、それ以外は zoxide に任せる (移動後の一覧は PWD フックが表示する)
+def --env --wrapped __cd [...rest: directory] {
+    let up = ($rest | str join " " | parse --regex '^-(?<n>\d+)$')
+    if ($up | is-empty) {
+        __zoxide_z ...$rest
+    } else {
+        cd ("." | append (0..<($up.0.n | into int) | each { ".." }) | path join)
+    }
+}
+# def cd にすると定義が巻き上げられ、.zoxide.nu 内の cd まで置き換わって無限再帰しうるので alias にする
+alias cd = __cd
